@@ -24,4 +24,88 @@
     <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/hemoclear.html"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.imema.gr/cardiac-surgery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/cardiac-surgery.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/cardiac-surgery.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/cardiac-surgery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/cardiac-surgery.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/cardiac-surgery.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/neurosurgery-spine.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/neurosurgery-spine.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/neurosurgery-spine.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/neurosurgery-spine.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/neurosurgery-spine.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/neurosurgery-spine.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/orthopaedics-trauma.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/orthopaedics-trauma.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/orthopaedics-trauma.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/orthopaedics-trauma.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/orthopaedics-trauma.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/orthopaedics-trauma.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/general-surgery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/general-surgery.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/general-surgery.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/general-surgery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/general-surgery.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/general-surgery.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/plastic-surgery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/plastic-surgery.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/plastic-surgery.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/plastic-surgery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/plastic-surgery.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/plastic-surgery.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/ent.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/ent.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/ent.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/ent.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/ent.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/ent.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/ophthalmology.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/ophthalmology.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/ophthalmology.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/ophthalmology.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/ophthalmology.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/ophthalmology.html"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>
