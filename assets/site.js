@@ -83,3 +83,10 @@ document.querySelectorAll('[data-map] button[data-map-src]').forEach(function (b
     btn.replaceWith(f);
   });
 });
+
+// Remember the language chosen with the EN / ΕΛ switch (stored only in this browser).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[hreflang]');
+  if (!a) return;
+  try { localStorage.setItem('imema-lang', a.getAttribute('hreflang') === 'el' ? 'el' : 'en'); } catch (err) {}
+});
