@@ -10,23 +10,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download logo files referenced by hemoclear.com
+      - name: Download original logo uploads from the WordPress media library
         run: |
           set -e
-          mkdir -p media/brand/hemoclear
+          mkdir -p media/brand/hemoclear/originals
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
-          curl -fsSL -A "$UA" https://www.hemoclear.com/ -o /tmp/home.html
-          # every image/icon URL on the page whose name mentions logo/hemoclear, plus all SVGs and icons
-          grep -oE '(https?:)?//[^"'"'"' )>]+\.(svg|png|webp|jpg|jpeg)' /tmp/home.html | sed 's#^//#https://#' | sort -u > /tmp/all.txt
-          grep -iE 'logo|hemoclear[^/]*\.(svg|png)|icon|\.svg' /tmp/all.txt > /tmp/pick.txt || true
-          cat /tmp/pick.txt
-          i=0
-          while read -r u; do
-            i=$((i+1)); name="$(printf '%02d' $i)-$(basename "${u%%\?*}")"
-            curl -fsSL -A "$UA" -o "media/brand/hemoclear/$name" "$u" || echo "failed $u"
-          done < /tmp/pick.txt
-          cp /tmp/all.txt media/brand/hemoclear/_all-image-urls.txt
-          ls -la media/brand/hemoclear
+          : > /tmp/urls.txt
+          for q in logo LOGO hemoclear HemoClear; do
+            for page in 1 2; do
+              curl -fsSL -A "$UA" "https://www.hemoclear.com/wp-json/wp/v2/media?search=$q&per_page=100&page=$page" -o /tmp/m.json || break
+              python3 - >> /tmp/urls.txt <<'PY'
+          import json
+          try: items=json.load(open('/tmp/m.json'))
+          except Exception: items=[]
+          for it in items if isinstance(items,list) else []:
+              u=it.get('source_url','')
+              mt=it.get('media_details',{}) or {}
+              if any(k in u.lower() for k in ('logo',)) or u.lower().endswith('.svg'):
+                  print(u, mt.get('width'), mt.get('height'))
+          PY
+            done
+          done
+          # also try the uncropped originals of the files used on the homepage
+          for u in https://www.hemoclear.com/wordpress/wp-content/uploads/2019/02/HemoClear-LOGO-4.png https://www.hemoclear.com/wordpress/wp-content/uploads/2019/02/HemoClear-LOGO.png https://www.hemoclear.com/wordpress/wp-content/uploads/2019/02/HemoClear-LOGO-e1586957106681.png; do echo "$u ? ?" >> /tmp/urls.txt; done
+          sort -u /tmp/urls.txt | tee media/brand/hemoclear/originals/_list.txt
+          while read -r u w h; do
+            curl -fsSL -A "$UA" -o "media/brand/hemoclear/originals/$(basename "$u")" "$u" || echo "missing $u"
+          done < <(sort -u /tmp/urls.txt)
+          ls -la media/brand/hemoclear/originals
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
