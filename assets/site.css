@@ -1,3 +1,8 @@
+/* Fonts are served from this site (no requests to Google). Trimmed to Latin + Greek. OFL licences in assets/fonts. */
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff") format("woff"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff") format("woff"); font-weight: 400 500; font-display: swap; }
 :root {
   --background: 0 0% 99%; --foreground: 240 4% 12%;
   --primary: 222 100% 50%; --primary-foreground: 0 0% 100%;

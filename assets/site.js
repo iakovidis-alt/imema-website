@@ -73,3 +73,13 @@
   addEventListener('resize', update);
   update();
 })();
+
+// Map: load Google Maps only when the visitor asks for it (no Google requests or cookies before that).
+document.querySelectorAll('[data-map] button[data-map-src]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = btn.getAttribute('data-map-src'); f.title = btn.getAttribute('data-map-title') || 'Map';
+    f.className = 'h-full w-full border-0'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
