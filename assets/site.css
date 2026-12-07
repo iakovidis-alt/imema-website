@@ -15,4 +15,7 @@ body { background-color: hsl(var(--background)); font-family: var(--font-body); 
 .rule-x { height: 1px; width: 100%; background-color: hsl(var(--border)); }
 .blueprint-grid { background-image: linear-gradient(to right, rgba(218,218,221,.5) 1px, transparent 1px), linear-gradient(rgba(218,218,221,.5) 1px, transparent 1px); background-size: 48px 48px; }
 .heading-display { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: -.025em; font-feature-settings: "ss01"; }
+/* Greek pages: Instrument Sans has no Greek letters, so headings use Inter Tight. */
+html[lang="el"] { --font-heading: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif; }
+html[lang="el"] .heading-display { font-feature-settings: normal; }
 .logo-mask { -webkit-mask: url("../media/img/6e080de26_image001.png") center / contain no-repeat; mask: url("../media/img/6e080de26_image001.png") center / contain no-repeat; }

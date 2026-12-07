@@ -1,7 +1,7 @@
 name: Build site CSS
 on:
   push:
-    paths: ["*.html", "assets/*.js", "tailwind.config.js", "src/tailwind.css"]
+    paths: ["*.html", "el/*.html", "assets/*.js", "tailwind.config.js", "src/tailwind.css"]
   workflow_dispatch:
 permissions:
   contents: write

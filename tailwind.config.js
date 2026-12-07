@@ -1,6 +1,6 @@
 // Tailwind build config (used by .github/workflows/build-css.yml).
 module.exports = {
-  content: ['./*.html', './assets/*.js'],
+  content: ['./*.html', './el/*.html', './assets/*.js'],
   theme: {
     extend: {
       colors: {

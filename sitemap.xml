@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.imema.gr/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.imema.gr/hemoclear.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.imema.gr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/"/>
+    <changefreq>monthly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/"/>
+    <changefreq>monthly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/hemoclear.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/hemoclear.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/hemoclear.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.imema.gr/el/hemoclear.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.imema.gr/hemoclear.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.imema.gr/el/hemoclear.html"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
 </urlset>

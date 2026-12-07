@@ -7,6 +7,9 @@
 <meta name="description" content="IMEMA, a medical equipment supplier founded in 1983, distributes medical products to hospitals in Greece from Thessaloniki and Athens: cardiovascular, orthopedic, neuro-spine, trauma and intensive care.">
 <meta name="theme-color" content="#fcfcfc">
 <link rel="canonical" href="https://www.imema.gr/">
+<link rel="alternate" hreflang="en" href="https://www.imema.gr/">
+<link rel="alternate" hreflang="el" href="https://www.imema.gr/el/">
+<link rel="alternate" hreflang="x-default" href="https://www.imema.gr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IMEMA — Supplying Excellence Since 1983">
 <meta property="og:description" content="Medical equipment distribution to Greek hospitals since 1983, from Thessaloniki and Athens.">
@@ -15,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
-<link rel="stylesheet" href="assets/tailwind.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/tailwind.css?v=5">
 </head>
 <body>
 <div class="relative min-h-screen bg-background">
@@ -34,7 +37,8 @@
         <a href="#values" class="mono-label transition-colors hover:text-primary text-foreground">Values</a>
         <a href="#contact" class="mono-label transition-colors hover:text-primary text-foreground">Contact</a>
       </nav>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-4">
+        <div class="mono-label flex items-center gap-1.5" aria-label="Language / Γλώσσα"><span class="text-primary" aria-current="true">EN</span><span aria-hidden="true">/</span><a href="el/" hreflang="el" lang="el" class="transition-colors hover:text-primary text-foreground">ΕΛ</a></div>
         <a href="#contact" class="mono-label border border-foreground/20 px-3 py-2 transition-colors hover:border-primary hover:text-primary text-foreground">INQUIRE</a>
       </div>
     </div>
@@ -240,6 +244,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   })();
 </script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

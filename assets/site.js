@@ -1,4 +1,25 @@
 // Shared behaviour for IMEMA pages: reveal-on-scroll, header state, scroll indicator.
+
+// Greek capitals: text shown in capitals (CSS uppercase) must drop the accent
+// (τόνος), e.g. «Καρδιοχειρουργική» → ΚΑΡΔΙΟΧΕΙΡΟΥΡΓΙΚΗ. Browsers don't do this
+// reliably, so on Greek pages we rewrite the text of uppercase-styled elements.
+// An accented first vowel before ι/υ (e.g. «τσάι») gets a dialytika: ΤΣΑΪ.
+(function () {
+  if (!/^el\b/i.test(document.documentElement.lang)) return;
+  function greekUpper(s) {
+    s = s.replace(/([άέό])([ιυ])/g, function (m, a, b) { return a + (b === 'ι' ? 'ϊ' : 'ϋ'); });
+    return s.normalize('NFD').replace(/́/g, '').normalize('NFC').toUpperCase();
+  }
+  var all = document.body.getElementsByTagName('*');
+  for (var i = 0; i < all.length; i++) {
+    var el = all[i];
+    if (getComputedStyle(el).textTransform !== 'uppercase') continue;
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && /[Ͱ-Ͽἀ-῿]/.test(n.nodeValue)) n.nodeValue = greekUpper(n.nodeValue);
+    }
+  }
+})();
+
 (function () {
   // Reveal elements as they enter the viewport (fade + rise), like the original site.
   var els = document.querySelectorAll('[data-reveal]');
