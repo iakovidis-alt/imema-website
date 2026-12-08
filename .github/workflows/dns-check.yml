@@ -11,5 +11,6 @@ jobs:
             set -- $t; echo "== $1 $2: $(dig +short @8.8.8.8 $1 $2 | tr '\n' ' ')"; done
           for t in "imema.gr MX" "mail.imema.gr A"; do set -- $t; NS=$(dig +short imema.gr NS | head -1); echo "== authoritative $NS $1 $2: $(dig +short @$NS $1 $2 | tr '\n' ' ')"; done
           for m in $(dig +short @8.8.8.8 imema.gr MX | awk '{print $2}'); do echo "== MX host $m A: $(dig +short @8.8.8.8 $m A | tr '\n' ' ')"; done
-          echo "== http www:"; curl -sI -m 15 http://www.imema.gr | head -5
+          echo "== http www:"; curl -sI -m 15 http://www.imema.gr | head -5; echo "== https www:"; curl -sI -m 15 https://www.imema.gr/el/ | head -5; echo "== github.io:"; curl -sI -m 15 https://iakovidis-alt.github.io/imema-website/ | head -5
           echo "== http apex:"; curl -sI -m 15 http://imema.gr | head -5
+# rerun 1796736831
