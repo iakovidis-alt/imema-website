@@ -7,7 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in http://www.imema.gr/ http://imema.gr/ https://imema.gr/ https://www.imema.gr/ https://www.imema.gr/el/ https://www.imema.gr/el/cardiac-surgery.html https://www.imema.gr/hemoclear.html https://www.imema.gr/assets/tailwind.css?v=9 https://www.imema.gr/media/img/imema-logo-mask.svg https://www.imema.gr/sitemap.xml https://www.imema.gr/nonexistent-page https://iakovidis-alt.github.io/imema-website/; do
-            echo "== $u -> $(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url} ssl=%{ssl_verify_result}' $u)"; done
-          echo | openssl s_client -connect www.imema.gr:443 -servername www.imema.gr 2>/dev/null | openssl x509 -noout -subject -issuer -enddate | sed 's/^/== cert /'
-# 1796737764
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
+          P='wp-content/uploads/2022/09/%CE%9CME_WEB1.pdf'
+          for h in imema.gr www.imema.gr; do for s in http https; do
+            code=$(curl -sk -o /tmp/f.pdf -m 30 -w '%{http_code} %{size_download}' --resolve $h:80:46.4.107.144 --resolve $h:443:46.4.107.144 "$s://$h/$P"); echo "== $s://$h -> $code"
+            if file /tmp/f.pdf | grep -q PDF; then echo "== found"; pdfinfo /tmp/f.pdf | sed 's/^/== info /'; pdftotext -l 3 /tmp/f.pdf - | grep -v '^\s*$' | head -40 | sed 's/^/== txt /'; exit 0; fi
+          done; done
+          echo "== home on old server: $(curl -sk -m 20 -o /dev/null -w '%{http_code}' --resolve imema.gr:443:46.4.107.144 https://imema.gr/)"
