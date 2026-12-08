@@ -14,3 +14,4 @@ jobs:
           echo "== http www:"; curl -sI -m 15 http://www.imema.gr | head -5; echo "== https www:"; curl -sI -m 15 https://www.imema.gr/el/ | head -5; echo "== github.io:"; curl -sI -m 15 https://iakovidis-alt.github.io/imema-website/ | head -5
           echo "== http apex:"; curl -sI -m 15 http://imema.gr | head -5
 # rerun 1796736831
+# rerun 1796736933
