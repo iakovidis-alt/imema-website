@@ -3,14 +3,12 @@ on:
   push:
     paths: ['.github/workflows/dns-check.yml']
 jobs:
-  check:
+  fetch:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
-          P='wp-content/uploads/2022/09/%CE%9CME_WEB1.pdf'
-          for h in imema.gr www.imema.gr; do for s in http https; do
-            code=$(curl -sk -o /tmp/f.pdf -m 30 -w '%{http_code} %{size_download}' --resolve $h:80:46.4.107.144 --resolve $h:443:46.4.107.144 "$s://$h/$P"); echo "== $s://$h -> $code"
-            if file /tmp/f.pdf | grep -q PDF; then echo "== found"; pdfinfo /tmp/f.pdf | sed 's/^/== info /'; pdftotext -l 3 /tmp/f.pdf - | grep -v '^\s*$' | head -40 | sed 's/^/== txt /'; exit 0; fi
-          done; done
-          echo "== home on old server: $(curl -sk -m 20 -o /dev/null -w '%{http_code}' --resolve imema.gr:443:46.4.107.144 https://imema.gr/)"
+          mkdir out
+          curl -sk -m 60 --resolve imema.gr:443:46.4.107.144 -o out/espa-poster-2022.pdf 'https://imema.gr/wp-content/uploads/2022/09/%CE%9CME_WEB1.pdf'
+          file out/espa-poster-2022.pdf; sha256sum out/espa-poster-2022.pdf
+      - uses: actions/upload-artifact@v4
+        with: { name: espa, path: out/ }
