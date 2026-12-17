@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=9">
 <link rel="stylesheet" href="../assets/tailwind.css?v=9">
+<link rel="stylesheet" href="../assets/hemoclear-3d.css?v=1">
 </head>
 <body>
 <main class="bg-background text-foreground">
@@ -41,7 +42,7 @@
         <div class="flex items-center gap-3 text-muted-foreground"><span class="h-px w-8 bg-primary"></span><span class="mono-label">Προτεινόμενο προϊόν</span></div>
         <h1 class="mt-6"><img src="../media/img/hemoclear-logo.svg" alt="HemoClear" width="958" height="135" class="block h-auto w-full md:w-[40rem]"></h1>
         <p class="mt-6 max-w-md font-body text-base text-foreground/70 md:text-lg">Η καινοτόμος συσκευή για αυτόλογη μετάγγιση αίματος: με έκπλυση και μικροδιήθηση του αίματος που χάνεται στο χειρουργικό πεδίο, παρέχει παρά την κλίνη αίμα υψηλής ποιότητας, πλούσιο σε αιμοπετάλια, για επαναχορήγηση.</p>
-        <div class="mt-8 flex flex-wrap items-center gap-3"><a href="#intro" class="mono-label inline-flex items-center gap-2 bg-primary px-5 py-3 text-primary-foreground transition-opacity hover:opacity-90">Βιβλιοθήκη βίντεο →</a></div>
+        <div class="mt-8 flex flex-wrap items-center gap-3"><a href="#model" class="mono-label inline-flex items-center gap-2 bg-primary px-5 py-3 text-primary-foreground transition-opacity hover:opacity-90">Δείτε το σε 3D →</a><a href="#intro" class="mono-label inline-flex items-center gap-2 border border-foreground/20 px-5 py-3 transition-colors hover:border-primary hover:text-primary">Βιβλιοθήκη βίντεο →</a></div>
       </div>
     </div>
     <div class="relative z-0 mt-8 h-[28svh] w-full px-5 md:hidden"><img src="../media/img/Untitled-design-72.png" alt="Το HemoClear σε χειρουργική αίθουσα" class="h-full w-full"></div>
@@ -55,7 +56,12 @@
     <div data-reveal><div class="flex h-full flex-col gap-6 border-b border-r border-border px-5 py-8 md:px-8 md:py-10"><span class="mono-label">04</span><div class="flex h-24 w-full items-center justify-center"><div class="grid grid-cols-4 gap-1.5" role="img" aria-label="8 μονάδες"><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span><span class="h-6 w-6 bg-primary"></span></div></div><div class="mt-auto"><span class="heading-display block text-4xl font-semibold leading-none text-primary md:text-5xl">8<span class="ml-1 text-lg text-muted-foreground md:text-2xl">μονάδες</span></span><span class="mono-label mt-3 block">Ανά φίλτρο, σε 4 ώρες</span></div></div></div>
   </div></section>
 
-  <section id="intro" class="scroll-mt-16 border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">01 — Βίντεο</span><span class="mono-label hidden md:inline">Στα αγγλικά</span></div><div class="rule-x"></div>
+  <section id="model" class="scroll-mt-16 border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">01 — Διαδραστικό 3D</span></div><div class="rule-x"></div>
+    <div class="hc3d-in px-5 md:px-10"><div data-reveal><h2 class="heading-display mb-10 max-w-2xl text-3xl font-semibold leading-tight md:mb-14 md:text-5xl">Κάθε σύνδεση, βήμα προς βήμα.</h2></div></div>
+    <div class="hc3d border-t border-border" data-hc3d><div class="hc3d-stage"><img class="hc3d-poster" src="../media/img/hemoclear-3d-poster.jpg" alt="Τρισδιάστατη απεικόνιση της διάταξης HemoClear σε ορροστάτη" loading="lazy"><p class="hc3d-msg">Φόρτωση μοντέλου 3D</p></div><div class="hc3d-foot"></div></div>
+  </section>
+
+  <section id="intro" class="scroll-mt-16 border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">02 — Βίντεο</span><span class="mono-label hidden md:inline">Στα αγγλικά</span></div><div class="rule-x"></div>
     <div class="px-5 py-16 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display mb-10 max-w-2xl text-3xl font-semibold leading-tight md:mb-14 md:text-5xl">Το HemoClear στην πράξη.</h2></div>
       <div data-reveal><div class="grid gap-px border-border md:grid-cols-2">
         <article class="flex flex-col border-b border-r border-border"><video src="../media/video/1357e9c0f_HemoClearIntroduction.mp4" controls playsinline preload="metadata" class="aspect-video w-full bg-foreground">Το πρόγραμμα περιήγησής σας δεν υποστηρίζει την αναπαραγωγή βίντεο.</video><div class="flex items-start gap-3 p-5 md:p-6"><span class="mono-label text-primary">01</span><h3 class="heading-display text-base font-semibold leading-snug md:text-lg">Γνωριμία με το HemoClear</h3></div></article>
@@ -66,11 +72,11 @@
       </div></div></div>
   </section>
 
-  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">02 — Η πρόκληση</span></div><div class="rule-x"></div><div class="grid gap-10 px-5 py-16 md:grid-cols-2 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display text-3xl font-semibold leading-tight md:text-5xl">Το αίμα δότη έχει κρυφό κόστος.</h2></div><div data-reveal><div class="space-y-4 font-body text-foreground/70"><p>Παρά την ευρεία εφαρμογή της, η μετάγγιση αλλογενών ερυθρών αιμοσφαιρίων (από δότη) συνδέεται με κινδύνους για την υγεία, υψηλό κόστος θεραπείας και περιορισμένη διαθεσιμότητα.</p><p>Η μετάγγιση αίματος από δότη σχετίζεται με επιπλοκές, παράταση του χρόνου ανάρρωσης και αυξημένη θνητότητα — ενώ η διαθεσιμότητα είναι συχνά πιο περιορισμένη εκεί όπου η ανάγκη είναι μεγαλύτερη.</p></div></div></div></section>
+  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">03 — Η πρόκληση</span></div><div class="rule-x"></div><div class="grid gap-10 px-5 py-16 md:grid-cols-2 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display text-3xl font-semibold leading-tight md:text-5xl">Το αίμα δότη έχει κρυφό κόστος.</h2></div><div data-reveal><div class="space-y-4 font-body text-foreground/70"><p>Παρά την ευρεία εφαρμογή της, η μετάγγιση αλλογενών ερυθρών αιμοσφαιρίων (από δότη) συνδέεται με κινδύνους για την υγεία, υψηλό κόστος θεραπείας και περιορισμένη διαθεσιμότητα.</p><p>Η μετάγγιση αίματος από δότη σχετίζεται με επιπλοκές, παράταση του χρόνου ανάρρωσης και αυξημένη θνητότητα — ενώ η διαθεσιμότητα είναι συχνά πιο περιορισμένη εκεί όπου η ανάγκη είναι μεγαλύτερη.</p></div></div></div></section>
 
-  <section class="border-t border-border bg-secondary/40"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">03 — Η λύση</span></div><div class="rule-x"></div><div class="grid gap-10 px-5 py-16 md:grid-cols-2 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display text-3xl font-semibold leading-tight md:text-5xl">Το αίμα του ίδιου του ασθενούς, ανακτημένο.</h2></div><div data-reveal><div class="space-y-4 font-body text-foreground/70"><p>Η Διαχείριση Αίματος Ασθενούς (Patient Blood Management, PBM) βελτιώνει την έκβαση των ασθενών, περιορίζοντας τη χρήση αίματος από δότη. Η επαναχορήγηση του αίματος που χάνει ο ίδιος ο ασθενής αποτελεί πολύτιμο εργαλείο PBM.</p><p>Το αυτόλογο ανακτημένο αίμα είναι υψηλότερης ποιότητας από το αίμα τράπεζας, αφού τα κύτταρα δεν έχουν υποστεί τις αλλοιώσεις της συντήρησης. Είναι πλήρως συμβατό με τον ασθενή, διαθέσιμο ακόμη και σε σοβαρή αιμορραγία και με χαμηλότερο κόστος.</p></div></div></div></section>
+  <section class="border-t border-border bg-secondary/40"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">04 — Η λύση</span></div><div class="rule-x"></div><div class="grid gap-10 px-5 py-16 md:grid-cols-2 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display text-3xl font-semibold leading-tight md:text-5xl">Το αίμα του ίδιου του ασθενούς, ανακτημένο.</h2></div><div data-reveal><div class="space-y-4 font-body text-foreground/70"><p>Η Διαχείριση Αίματος Ασθενούς (Patient Blood Management, PBM) βελτιώνει την έκβαση των ασθενών, περιορίζοντας τη χρήση αίματος από δότη. Η επαναχορήγηση του αίματος που χάνει ο ίδιος ο ασθενής αποτελεί πολύτιμο εργαλείο PBM.</p><p>Το αυτόλογο ανακτημένο αίμα είναι υψηλότερης ποιότητας από το αίμα τράπεζας, αφού τα κύτταρα δεν έχουν υποστεί τις αλλοιώσεις της συντήρησης. Είναι πλήρως συμβατό με τον ασθενή, διαθέσιμο ακόμη και σε σοβαρή αιμορραγία και με χαμηλότερο κόστος.</p></div></div></div></section>
 
-  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">04 — Πώς λειτουργεί</span></div><div class="rule-x"></div>
+  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">05 — Πώς λειτουργεί</span></div><div class="rule-x"></div>
     <div class="px-5 py-16 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display mb-12 max-w-2xl text-3xl font-semibold leading-tight md:mb-16 md:text-5xl">Απλή διαδικασία παρά την κλίνη, με ροή βαρύτητας.</h2></div>
       <div class="grid gap-px overflow-hidden border border-border md:grid-cols-3">
         <div data-reveal><div class="flex h-full flex-col border-b border-border md:border-b-0 md:border-r last:border-r-0"><div class="relative aspect-square overflow-hidden bg-secondary"><img src="../media/img/Collect-300x296.jpg" alt="Συλλογή" class="h-full w-full"></div><div class="flex flex-1 flex-col gap-3 p-6 md:p-8"><div class="flex items-center gap-3"><span class="mono-label text-primary">01</span><span class="h-px flex-1 bg-border"></span></div><h3 class="heading-display text-2xl font-semibold md:text-3xl">Συλλογή</h3><p class="font-body text-sm text-muted-foreground">Το αίμα που χάνεται κατά τη διάρκεια ή μετά την επέμβαση αναρροφάται από το χειρουργικό πεδίο, αναμειγνύεται με αντιπηκτικό, απαλλάσσεται από τα μεγαλύτερα υπολείμματα και συγκεντρώνεται σε δοχείο συλλογής.</p></div></div></div>
@@ -79,7 +85,7 @@
       </div></div>
   </section>
 
-  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">05 — Τι κάνει</span></div><div class="rule-x"></div>
+  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">06 — Τι κάνει</span></div><div class="rule-x"></div>
     <div class="grid gap-px border-border md:grid-cols-2">
       <div class="border-b border-border md:border-b-0 md:border-r"><div class="px-5 py-10 md:px-10"><span class="mono-label text-primary">Ανακτά</span><div class="mt-8 space-y-8">
         <div data-reveal><div class="flex flex-col gap-4"><div class="relative aspect-[16/9] w-3/5 overflow-hidden bg-secondary"><img src="../media/img/Recuperate-cells.jpg" alt="Υγιή ερυθρά αιμοσφαίρια" class="h-full w-full"></div><h3 class="heading-display text-xl font-semibold md:text-2xl">Υγιή ερυθρά αιμοσφαίρια</h3></div></div>
@@ -92,7 +98,7 @@
     </div>
   </section>
 
-  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">06 — Έρευνα &amp; τεκμηρίωση</span><span class="mono-label hidden md:inline">Δημοσιεύσεις στα αγγλικά</span></div><div class="rule-x"></div>
+  <section class="border-t border-border"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">07 — Έρευνα &amp; τεκμηρίωση</span><span class="mono-label hidden md:inline">Δημοσιεύσεις στα αγγλικά</span></div><div class="rule-x"></div>
     <div class="px-5 py-16 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display mb-10 max-w-2xl text-3xl font-semibold leading-tight md:mb-14 md:text-5xl">Τεκμηριωμένο από δημοσιευμένες μελέτες.</h2></div>
       <div class="grid border-border md:grid-cols-2">
         <div data-reveal><a href="../media/pdf/18ca3eea7_HemoClearSetupandUseGuide_Intra-op.pdf" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col gap-3 border-b border-r border-border p-6 transition-colors hover:bg-secondary/60 md:p-8"><span class="mono-label text-primary">Οδηγός χρήσης</span><h3 class="heading-display text-xl font-semibold leading-snug md:text-2xl">Οδηγός προετοιμασίας και χρήσης του HemoClear — διεγχειρητικά</h3><p class="font-body text-sm text-muted-foreground">Εικονογραφημένος οδηγός, βήμα προς βήμα, για τη συλλογή και την επεξεργασία του αίματος: πλήρωση (priming), αραίωση 1:1 με φυσιολογικό ορό, διήθηση σε δύο κύκλους, επαναχορήγηση.</p><span class="mono-label mt-auto pt-2 transition-colors group-hover:text-primary">Άνοιγμα PDF ↗</span></a></div>
@@ -104,7 +110,7 @@
       </div></div>
   </section>
 
-  <section class="border-t border-border bg-secondary/40"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">07 — Πεδία εφαρμογής</span></div><div class="rule-x"></div>
+  <section class="border-t border-border bg-secondary/40"><div class="flex items-center justify-between px-5 py-6 md:px-10"><span class="mono-label">08 — Πεδία εφαρμογής</span></div><div class="rule-x"></div>
     <div class="px-5 py-16 md:px-10 md:py-24"><div data-reveal><h2 class="heading-display mb-10 max-w-2xl text-3xl font-semibold leading-tight md:mb-14 md:text-5xl">Αίμα για μετάγγιση που σώζει ζωές, όπου κι αν χρειαστεί.</h2></div>
       <div class="grid grid-cols-2 border-border md:grid-cols-3">
         <div data-reveal><div class="flex h-24 items-center border-b border-r border-border px-5 md:h-32 md:px-8"><span class="heading-display text-lg font-semibold md:text-2xl">Μείζονες επεμβάσεις</span></div></div>
@@ -129,5 +135,13 @@
 </div>
 </main>
 <script src="../assets/site.js?v=9"></script>
+<script>
+(function () { // load the 3D model only when its section is close to the screen
+  var el = document.querySelector('[data-hc3d]'), done = false;
+  function load() { if (done) return; done = true; var s = document.createElement('script'); s.src = '../assets/hemoclear-3d.js?v=1'; document.body.appendChild(s); }
+  if (!('IntersectionObserver' in window)) return load();
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '250px' }); io.observe(el);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,34 @@
+/* Interactive HemoClear 3D showcase (assets/hemoclear-3d.js) */
+.hc3d { --hc-line: hsl(var(--border)); color: hsl(var(--foreground)); }
+.hc3d-stage { position: relative; height: min(82svh, 780px); min-height: 560px; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 62% 40%, #fbfcfc 0, #e9edef 55%, #cdd4d8 100%); }
+.hc3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; cursor: grab; } .hc3d-canvas:active { cursor: grabbing; }
+.hc3d-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .hc3d-msg { position: absolute; inset-inline: 0; bottom: 24px; margin: 0; padding: 0 20px; text-align: center; font-size: 14px; color: hsl(var(--muted-foreground)); }
+.hc3d-head { position: absolute; left: 40px; top: 36px; width: min(300px, 27%); pointer-events: none; }
+.hc3d-count { margin: 0 0 10px; font: 500 13px var(--font-mono); color: hsl(var(--muted-foreground)); }
+.hc3d-title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.hc3d-text { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: hsl(var(--foreground) / .74); }
+.hc3d-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .hc3d-lines polyline { stroke: hsl(var(--foreground) / .42); stroke-width: 1; } .hc3d-lines circle { fill: hsl(var(--primary)); stroke: #fff; stroke-width: 1.5; }
+.hc3d-tags { position: absolute; inset: 0; pointer-events: none; }
+.hc3d-tag { position: absolute; left: 0; top: 0; max-width: 210px; padding: 6px 10px; text-align: left; background: rgb(255 255 255 / .92); border: 1px solid var(--hc-line); font: 500 14px/1.3 var(--font-body); color: inherit; visibility: hidden; opacity: 0; transition: opacity .25s, border-color .2s; cursor: pointer; }
+.hc3d-tag.on { visibility: visible; opacity: 1; pointer-events: auto; } .hc3d-tag:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); } .hc3d-tag small { display: block; white-space: pre-line; font-size: 13px; font-weight: 400; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; } .hc3d-tag small:empty { display: none; }
+.hc3d-tools { position: absolute; right: 20px; top: 20px; display: flex; gap: 1px; background: var(--hc-line); border: 1px solid var(--hc-line); }
+.hc3d-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: rgb(255 255 255 / .95); color: inherit; cursor: pointer; } .hc3d-b:hover { color: hsl(var(--primary)); } .hc3d-b[aria-pressed=false] { color: hsl(var(--muted-foreground) / .55); }
+.hc3d :is(button):focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; position: relative; z-index: 1; } .hc3d-tag:focus-visible { position: absolute !important; }
+.hc3d-hint { position: absolute; left: 40px; bottom: 24px; width: 230px; margin: 0; font-size: 13px; color: hsl(var(--muted-foreground)); transition: opacity .4s; pointer-events: none; } .hc3d-hint.off { opacity: 0; }
+.hc3d-card { position: absolute; left: 40px; bottom: 32px; width: min(320px, calc(100% - 32px)); padding: 18px 52px 18px 20px; background: #fff; border: 1px solid var(--hc-line); border-top: 2px solid hsl(var(--primary)); } .hc3d-card[hidden] { display: none; } .hc3d-card h4 { margin: 0 0 6px; font: 600 18px/1.25 var(--font-heading); } .hc3d-card p { margin: 0; font-size: 15px; line-height: 1.5; color: hsl(var(--foreground) / .74); }
+.hc3d-x { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
+.hc3d-bar { display: flex; border-block: 1px solid var(--hc-line); background: hsl(var(--background)); } .hc3d-ctl { display: flex; flex: none; border-right: 1px solid var(--hc-line); align-items: center; padding: 0 10px; } .hc3d-ctl .hc3d-b { background: none; } .hc3d-ctl .hc3d-b:nth-child(2) { background: hsl(var(--primary)); color: #fff; }
+.hc3d-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); flex: 1; min-width: 0; }
+.hc3d-s { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; min-height: 68px; padding: 0 0 12px; text-align: left; background: none; border: 0; font: 500 13px/1.3 var(--font-body); color: hsl(var(--muted-foreground)); cursor: pointer; } .hc3d-steps li:first-child .hc3d-n { padding-left: 14px; } .hc3d-steps li { border-right: 1px solid var(--hc-line); } .hc3d-steps li:last-child { border: 0; } .hc3d-n { display: block; padding: 12px 10px 0 12px; overflow-wrap: break-word; hyphens: auto; } .hc3d-s:hover, .hc3d-s[aria-current=step] { color: hsl(var(--foreground)); }
+.hc3d-p { display: block; height: 3px; width: 100%; flex: none; background: transparent; overflow: hidden; } .hc3d-p i { display: block; height: 100%; background: hsl(var(--primary)); transform: scaleX(0); transform-origin: left; }
+.hc3d-note { margin: 0; padding: 14px 40px; font-size: 13px; color: hsl(var(--muted-foreground)); }
+.hc3d > .hc3d-head { position: static; width: auto; min-height: 206px; padding: 20px 20px 16px; } .hc3d > .hc3d-head .hc3d-text { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.hc3d > .hc3d-hint { position: static; width: auto; padding: 12px 20px 0; } .hc3d > .hc3d-hint.off { display: none; }
+@media (max-width: 899px) {
+  .hc3d-stage { height: min(72svh, 640px); min-height: 440px; } .hc3d-title { font-size: 22px; } .hc3d-count { margin-bottom: 4px; }
+  .hc3d-tools { right: 10px; top: 10px; } .hc3d-tools .hc3d-b:nth-child(-n+2) { display: none; } .hc3d-tag { max-width: 124px; font-size: 13px; padding: 5px 8px; } .hc3d-card { left: 12px; bottom: 12px; width: calc(100% - 24px); padding: 14px 48px 14px 16px; }
+  .hc3d-steps { display: flex; overflow-x: auto; scrollbar-width: none; position: relative; } .hc3d-steps li { flex: 0 0 132px; } .hc3d-note { padding: 12px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .hc3d * { transition: none !important; } }
+
+.hc3d-in { padding-top: 64px; } @media (min-width: 768px) { .hc3d-in { padding-top: 96px; } }
