@@ -6,7 +6,7 @@ export const TEXT = {
     steps: [
       ['Blood collection', 'Shed blood is aspirated into the collection reservoir, which has been primed with anticoagulant.'],
       ['Fill primary blood bag', 'Up to 500 mL is transferred from the reservoir to the primary blood bag.'],
-      ['Dilution', 'The blood is diluted 1:1 with NaCl 0.9%, through the three-way stopcock.'],
+      ['Dilution', 'The primary bag hangs lower than the saline bag, so NaCl 0.9% flows into it by gravity through the three-way stopcock and dilutes the blood 1:1. The bag is then hung at the top of the stand.'],
       ['Priming', 'Saline clears air from the filter and tubing.'],
       ['First filtration round', 'Gravity drives the diluted blood through the filter. Red blood cells and platelets go to the collection bag. Plasma and contaminations go to the waste bag.'],
       ['Switch bag positions', 'Saline is disconnected. The filled collection bag moves up and the empty primary bag moves down. The filter connections stay the same.'],
@@ -35,7 +35,7 @@ export const TEXT = {
     steps: [
       ['Συλλογή αίματος', 'Το αίμα που χάνεται αναρροφάται στη δεξαμενή συλλογής, στην οποία έχει προστεθεί αντιπηκτικό.'],
       ['Πλήρωση κύριου ασκού', 'Έως 500 mL μεταφέρονται από τη δεξαμενή στον κύριο ασκό αίματος.'],
-      ['Αραίωση', 'Το αίμα αραιώνεται 1:1 με NaCl 0,9%, μέσω της τρίοδης στρόφιγγας.'],
+      ['Αραίωση', 'Ο κύριος ασκός κρέμεται χαμηλότερα από τον ορό, ώστε το NaCl 0,9% να ρέει σε αυτόν με τη βαρύτητα μέσω της τρίοδης στρόφιγγας και να αραιώνει το αίμα 1:1. Έπειτα ο ασκός αναρτάται στην κορυφή του ορροστάτη.'],
       ['Πλήρωση γραμμών (priming)', 'Ο φυσιολογικός ορός απομακρύνει τον αέρα από το φίλτρο και τους σωλήνες.'],
       ['Πρώτος κύκλος διήθησης', 'Το αραιωμένο αίμα περνά από το φίλτρο με τη βαρύτητα. Τα ερυθρά και τα αιμοπετάλια καταλήγουν στον ασκό συλλογής. Το πλάσμα και οι προσμίξεις καταλήγουν στον ασκό αποβλήτων.'],
       ['Εναλλαγή ασκών', 'Ο ορός αποσυνδέεται. Ο γεμάτος ασκός συλλογής ανεβαίνει και ο άδειος κύριος ασκός κατεβαίνει. Οι συνδέσεις στο φίλτρο δεν αλλάζουν.'],

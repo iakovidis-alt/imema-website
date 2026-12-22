@@ -9,13 +9,13 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // Camera: centre and visible size in mm, azimuth/elevation in degrees. [until progress, view]
 const VIEWS = [
   [[.55, [-330, 690, 20, 1150, 1330, 14, 8]], [1, [-300, 810, 20, 1000, 860, 18, 9]]],
-  [[.2, [-130, 1050, 0, 1000, 1850, 10, 4]], [.8, [-190, 480, 60, 640, 900, 8, 5]], [1, [-110, 1150, 0, 900, 1700, -8, 4]]],
-  [[1, [0, 1650, 0, 520, 680, 10, 3]]],
+  [[.2, [-130, 1050, 0, 1000, 1850, 10, 4]], [.8, [-190, 480, 60, 640, 900, 8, 5]], [1, [-110, 1150, 0, 900, 1700, -22, 4]]],
+  [[.85, [-20, 1560, -10, 640, 800, -24, 5]], [1, [-20, 1640, 0, 600, 720, 6, 4]]],
   [[.5, [0, 1425, 80, 430, 400, 16, 22]], [1, [0, 985, 40, 800, 2010, 18, 4]]],
   [[.24, [0, 1425, 80, 430, 400, 14, 24]], [1, [0, 985, 40, 800, 2010, 16, 4]]],
   [[1, [0, 1380, 60, 800, 1280, 10, 4]]],
   [[.22, [0, 1425, 80, 430, 400, -14, 24]], [1, [0, 985, 40, 800, 2010, -12, 4]]],
-  [[.24, [90, 1300, 60, 900, 1400, 8, 4]], [.66, [-60, 850, 60, 1150, 1500, 4, 4]], [1, [60, 1400, 40, 900, 1250, 8, 4]]],
+  [[.24, [90, 1300, 60, 900, 1400, 8, 4]], [.66, [-60, 850, 60, 1150, 1500, 4, 4]], [.9, [-20, 1380, 30, 1000, 1250, -20, 4]], [1, [60, 1400, 40, 900, 1250, 8, 4]]],
 ];
 const OVER = [-190, 960, 0, 1300, 2060, 14, 6];
 const ICON = { play: 'M7 4.5v15l13-7.5z', pause: 'M6 5h4v14H6zM14 5h4v14h-4z', replay: 'M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z', prev: 'M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z', next: 'M8.5 5l7 7-7 7 1.6 1.6 8.600-8.600-8.600-8.600z', reset: 'M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z', zin: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z', zout: 'M5 11h14v2H5z', labels: 'M4 5h16v10h-9l-4 4v-4H4zm2 2v6h12V7z', close: 'm6.400 5 5.600 5.600L17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z' };
@@ -53,7 +53,7 @@ export function mount(root) {
 
   const parts = {}, reg = (id, o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); o.userData.part = id; W.add(o); (parts[id] ??= []).push(o); return o; };
   reg('stand', K.makeStand()); delete parts.stand; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; blob(Math.cos(a) * 306, -Math.sin(a) * 306, 120, 120, .9); } blob(0, 0, 420, 420, .35);
-  reg('filter', K.makeFilter(), 0, FY, FZ); const c1 = K.makeClamp(); c1.position.set(0, FY, 0); const c2 = K.makeClamp(); c2.position.set(0, HOOK.WASTE[1] + 75 - 2, 0); W.add(c1, c2);
+  reg('filter', K.makeFilter(), 0, FY, FZ); const c1 = K.makeClamp(); c1.position.set(0, FY, 0); const c3 = K.makeClamp(); c3.position.set(0, HOOK.DIL[1] + 73, 0); c3.rotation.y = -.6 * Math.PI; W.add(c3); const c2 = K.makeClamp(); c2.position.set(0, HOOK.WASTE[1] + 75 - 2, 0); W.add(c1, c2);
   const TX = -600; const tr = reg('source', K.makeTrolley(), TX, 0, 60), pump = reg('pump', K.makePump(), TX, 180, 70); for (const x of [-186, 186]) for (const z of [-136, 136]) blob(TX + x, 60 + z, 100, 100, .9); blob(TX, 60, 560, 420, .4);
   const res = new K.Reservoir(); reg('reservoir', res.group, RES.x, RES.y + 6, RES.z); const hold = K.makeReservoirHolder(); hold.position.set(RES.x, RES.y + 6, RES.z); W.add(hold);
 
