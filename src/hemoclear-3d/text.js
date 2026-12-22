@@ -1,7 +1,7 @@
 // All wording, English and Greek. Step names follow HemoClear's own product-overview video.
 export const TEXT = {
   en: {
-    stage: 'Interactive 3D model of the HemoClear cell salvage procedure', play: 'Play', pause: 'Pause', replay: 'Replay', prev: 'Previous step', next: 'Next step', reset: 'Reset view', zin: 'Zoom in', zout: 'Zoom out', full: 'Full screen', labels: 'Labels', close: 'Close',
+    stage: 'Interactive 3D model of the HemoClear cell salvage procedure', play: 'Play', pause: 'Pause', replay: 'Replay', prev: 'Previous step', next: 'Next step', reset: 'Reset view', zin: 'Zoom in', zout: 'Zoom out', full: 'Full screen', exitFull: 'Exit full screen', labels: 'Labels', close: 'Close',
     hint: 'Drag to rotate · Select a part to see it up close', hintT: 'Swipe sideways to rotate · Tap a part to see it up close', note: 'Schematic illustration, not an Instruction for Use. Volumes are illustrative.', loading: 'Loading 3D model', fail: 'The 3D model needs a browser with WebGL. The same procedure is shown in the videos below.',
     steps: [
       ['Blood collection', 'Shed blood is aspirated into the collection reservoir, which has been primed with anticoagulant.'],
@@ -30,7 +30,7 @@ export const TEXT = {
     sub: { cells: 'Platelets & red blood cells', waste: 'Plasma & contaminations' },
   },
   el: {
-    stage: 'Διαδραστικό τρισδιάστατο μοντέλο της διαδικασίας ανάκτησης αίματος HemoClear', play: 'Αναπαραγωγή', pause: 'Παύση', replay: 'Επανάληψη', prev: 'Προηγούμενο βήμα', next: 'Επόμενο βήμα', reset: 'Επαναφορά προβολής', zin: 'Μεγέθυνση', zout: 'Σμίκρυνση', full: 'Πλήρης οθόνη', labels: 'Ετικέτες', close: 'Κλείσιμο',
+    stage: 'Διαδραστικό τρισδιάστατο μοντέλο της διαδικασίας ανάκτησης αίματος HemoClear', play: 'Αναπαραγωγή', pause: 'Παύση', replay: 'Επανάληψη', prev: 'Προηγούμενο βήμα', next: 'Επόμενο βήμα', reset: 'Επαναφορά προβολής', zin: 'Μεγέθυνση', zout: 'Σμίκρυνση', full: 'Πλήρης οθόνη', exitFull: 'Έξοδος από πλήρη οθόνη', labels: 'Ετικέτες', close: 'Κλείσιμο',
     hint: 'Σύρετε για περιστροφή · Επιλέξτε ένα εξάρτημα για να το δείτε από κοντά', hintT: 'Σύρετε πλάγια για περιστροφή · Πατήστε ένα εξάρτημα για να το δείτε από κοντά', note: 'Σχηματική απεικόνιση, όχι οδηγίες χρήσης. Οι όγκοι είναι ενδεικτικοί.', loading: 'Φόρτωση μοντέλου 3D', fail: 'Το τρισδιάστατο μοντέλο απαιτεί πρόγραμμα περιήγησης με WebGL. Η ίδια διαδικασία παρουσιάζεται στα βίντεο παρακάτω.',
     steps: [
       ['Συλλογή αίματος', 'Το αίμα που χάνεται αναρροφάται στη δεξαμενή συλλογής, στην οποία έχει προστεθεί αντιπηκτικό.'],

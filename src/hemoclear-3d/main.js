@@ -18,7 +18,7 @@ const VIEWS = [
   [[.24, [90, 1300, 60, 900, 1400, 8, 4]], [.66, [-60, 850, 60, 1150, 1500, 4, 4]], [.9, [-20, 1380, 30, 1000, 1250, -20, 4]], [1, [60, 1400, 40, 900, 1250, 8, 4]]],
 ];
 const OVER = [-190, 960, 0, 1300, 2060, 14, 6];
-const ICON = { play: 'M7 4.5v15l13-7.5z', pause: 'M6 5h4v14H6zM14 5h4v14h-4z', replay: 'M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z', prev: 'M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z', next: 'M8.5 5l7 7-7 7 1.6 1.6 8.600-8.600-8.600-8.600z', reset: 'M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z', zin: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z', zout: 'M5 11h14v2H5z', labels: 'M4 5h16v10h-9l-4 4v-4H4zm2 2v6h12V7z', close: 'm6.400 5 5.600 5.600L17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z' };
+const ICON = { play: 'M7 4.5v15l13-7.5z', pause: 'M6 5h4v14H6zM14 5h4v14h-4z', replay: 'M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z', prev: 'M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z', next: 'M8.5 5l7 7-7 7 1.6 1.6 8.600-8.600-8.600-8.600z', reset: 'M11 2h2v3.07A7 7 0 0 1 18.93 11H22v2h-3.07A7 7 0 0 1 13 18.93V22h-2v-3.07A7 7 0 0 1 5.07 13H2v-2h3.07A7 7 0 0 1 11 5.07zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z', full: 'M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z', exitFull: 'M8 4h2v6H4V8h4zm6 0h2v4h4v2h-6zM4 14h6v6H8v-4H4zm10 0h6v2h-4v4h-2z', zin: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z', zout: 'M5 11h14v2H5z', labels: 'M4 5h16v10h-9l-4 4v-4H4zm2 2v6h12V7z', close: 'm6.400 5 5.600 5.600L17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600l5.600-5.600L5 6.400z' };
 const svg = n => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="${ICON[n]}"/></svg>`;
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
 
@@ -35,9 +35,20 @@ export function mount(root) {
   const bar = el('div', 'hc3d-bar'), ctl = el('div', 'hc3d-ctl'), steps = el('ol', 'hc3d-steps'); bar.append(ctl, steps); root.querySelector('.hc3d-foot').replaceWith(bar, el('p', 'hc3d-note', tx.note));
   const st = { i: 0, t: 0, play: !calm, user: false, sel: null, vis: false, showL: true, end: false };
   btn('prev', () => go(Math.max(0, st.i - 1)), ctl); const bp = btn('play', () => toggle(), ctl); btn('next', () => go(Math.min(7, st.i + 1)), ctl);
-  btn('zin', () => zoom(.75), tools); btn('zout', () => zoom(1.33), tools); btn('reset', () => { st.user = false; select(null); }, tools); const bl = btn('labels', () => { st.showL = !st.showL; bl.setAttribute('aria-pressed', st.showL); dirty = true; }, tools); bl.setAttribute('aria-pressed', 'true');
+  btn('zin', () => zoom(.75), tools); btn('zout', () => zoom(1.33), tools); const bf = btn('full', () => fullscreen(), tools); btn('reset', () => { st.user = false; select(null); }, tools); const bl = btn('labels', () => { st.showL = !st.showL; bl.setAttribute('aria-pressed', st.showL); dirty = true; }, tools); bl.setAttribute('aria-pressed', 'true');
   const sb = tx.steps.map((s, i) => { const li = el('li'), b = el('button', 'hc3d-s', `<span class="hc3d-p"><i></i></span><span class="hc3d-n">${s[0]}</span>`); b.type = 'button'; b.setAttribute('aria-label', `${i + 1}. ${s[0]}`); b.onclick = () => go(i); li.append(b); steps.append(li); return b; });
   card.querySelector('.hc3d-x').onclick = () => { st.user = false; select(null); };
+
+  /* ---- full screen: the browser's own where it is allowed, otherwise the viewer fills the window ---- */
+  const fsOn = () => root.classList.contains('hc3d-fs'), native = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function setFs(on) { root.classList.toggle('hc3d-fs', on); document.documentElement.classList.toggle('hc3d-lock', on && !native()); const n = on ? 'exitFull' : 'full'; bf.innerHTML = svg(n); bf.title = tx[n]; bf.setAttribute('aria-label', tx[n]); bf.setAttribute('aria-pressed', on); dirty = true; }
+  async function fullscreen() {
+    if (fsOn()) { if (native()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else setFs(false); return; }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen; try { if (!req) throw 0; await req.call(root); if (native() !== root) setFs(true); } catch (e) { setFs(true); }
+  }
+  for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => setFs(native() === root));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && fsOn() && !native()) setFs(false); });
+  bf.setAttribute('aria-pressed', 'false');
 
   /* ---- scene ---- */
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.setClearColor(0, 0);
